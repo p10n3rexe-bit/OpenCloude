@@ -206,7 +206,11 @@ def setup(dp):
                         f"Тарифы маршрутов: {tiers or '—'}\nОстаток квоты: данных нет",
                         send_panel(uid,pid,"Добавить API-ключ / настроить"))
         elif cmd=="keys":
-            await reply("Добавить ключ в Telegram — /apikey. Для проверки, замены и удаления откройте управление ключами.",send_panel(uid))
+            await reply("Что хотите сделать?", keyboard(
+                (cb("Подключить ключ", "key_add"),),
+                (cb("Выбрать модель для сохранённого ключа", "key_saved"),),
+                *send_panel(uid, label="Расширенные настройки").inline_keyboard,
+            ))
         elif cmd in {"models","limits","settings"}:
             await reply("Управление настройками",send_panel(uid))
         elif cmd in {"users","stats","cost","errors","health"}:
