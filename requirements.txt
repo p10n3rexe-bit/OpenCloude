@@ -1,0 +1,5 @@
+aiogram>=3.22,<4
+cryptography>=45,<51
+fastapi>=0.115,<1
+httpx>=0.28,<0.29
+uvicorn>=0.34,<1

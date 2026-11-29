@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenClaude · Управление</title><link rel="stylesheet" href="/static/admin.css">
+<main><h1>OpenClaude · Управление</h1><p id="message" role="status"></p>
+<section><h2>API-провайдеры</h2><select id="provider"></select>
+<button id="load">Показать настройки</button> <button id="new">Добавить провайдера</button>
+<form id="provider-form"><label>ID провайдера<input id="pid" required maxlength="80"></label>
+<label>Конфигурация<textarea id="provider-config" rows="9" required></textarea></label>
+<button>Сохранить провайдера</button></form></section>
+<section><h2>API-ключи</h2><p id="destination"></p><form id="key-form">
+<label>Новый API-ключ<input id="key" type="password" autocomplete="new-password" required maxlength="4096"></label>
+<label>Дополнительные заголовки X-* в формате JSON<textarea id="headers" rows="2" autocomplete="off" maxlength="8192"></textarea></label>
+<label>ID ключа для замены<input id="replace" type="number" min="1"></label>
+<label><input id="confirm" type="checkbox" required>Подтверждаю адрес и принадлежность ключа этому провайдеру</label>
+<button>Добавить или заменить</button></form><div id="keys"></div><select id="catalog" aria-label="Обнаруженные API ID"><option value="">Обнаруженные API ID</option></select><button id="use-catalog">Настроить выбранную модель</button></section>
+<section><h2>Управление моделями</h2><select id="route"></select>
+<form id="route-form"><label>Конфигурация маршрута<textarea id="model-config" rows="18" required></textarea></label>
+<button>Сохранить маршрут</button></form></section>
+<section><h2>Лимиты и технические работы</h2><form id="settings-form"><textarea id="settings" rows="8" aria-label="Настройки" required></textarea><button>Сохранить настройки</button></form></section>
+<section><h2>Пользователи</h2><button id="load-users">Показать последние 50</button><pre id="users"></pre><form id="user-form"><textarea id="user-config" rows="5" aria-label="Параметры пользователя" required>{
+  "id": 0,
+  "block_hours": 0,
+  "daily": null,
+  "monthly": null
+}</textarea><button>Применить ограничения</button></form></section>
+</main><script src="/static/admin.js" defer></script></html>

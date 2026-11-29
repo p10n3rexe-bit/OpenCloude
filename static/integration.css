@@ -1,0 +1,7 @@
+.app{padding-top:var(--oc-top,0px);padding-right:var(--oc-right,0px);padding-bottom:var(--oc-bottom,0px);padding-left:var(--oc-left,0px)}
+.msg .body :is(p,pre,table,blockquote,ul,ol){margin:.55em 0}
+.msg .body pre,.msg .body table{max-width:100%;overflow:auto}
+.msg .body pre{padding:.7em;background:var(--panel);border-radius:8px}
+.msg .body table{display:block;border-collapse:collapse}
+.msg .body :is(th,td){border:1px solid var(--line);padding:.25em .55em}
+.msg .body a{color:var(--text);text-decoration:underline}
