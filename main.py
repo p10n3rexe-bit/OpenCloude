@@ -13,6 +13,8 @@ from pathlib import Path
 
 import uvicorn
 from aiogram import Bot, Dispatcher
+from aiogram.exceptions import TelegramAPIError
+from aiogram.types import MenuButtonWebApp, WebAppInfo
 from cryptography.fernet import InvalidToken
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
@@ -55,7 +57,18 @@ async def lifespan(app):
                 except Exception:
                     log.warning("Telegram polling unavailable")
                 await asyncio.sleep(10)
+        async def configure_menu():
+            menu = MenuButtonWebApp(text="OpenClaude", web_app=WebAppInfo(url=WEBAPP_URL))
+            while True:
+                try:
+                    await bot.set_chat_menu_button(menu_button=menu)
+                    return
+                except TelegramAPIError:
+                    log.warning("Could not configure the OpenClaude Telegram menu button")
+                    await asyncio.sleep(30)
+
         jobs.append(asyncio.create_task(poll()))
+        jobs.append(asyncio.create_task(configure_menu()))
     jobs.append(asyncio.create_task(refresh_keys(notify)))
     try:
         yield
