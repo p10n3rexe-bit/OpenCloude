@@ -1,9 +1,212 @@
-<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>OpenClaude</title><style>
-:root{color-scheme:dark;--bg:#10141c;--panel:#171e29;--line:#293449;--text:#edf2ff;--mut:#a6b3c8;--blue:#397cf6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 13px}button:hover{border-color:var(--blue)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #80aaff;outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}.app{display:grid;grid-template-columns:270px 1fr;height:100dvh}.side{background:#131923;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;min-height:0;gap:12px}.brand{font-size:22px;font-weight:650;display:flex;align-items:center;gap:10px}.logo{width:32px;height:32px;flex:none}.primary{background:var(--blue);border-color:var(--blue);color:#fff}.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:8px 0 0}.history{overflow:auto;flex:1;min-height:0}.item{display:flex;gap:5px;margin-bottom:5px}.item button:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}.item.active button:first-child{border-color:#548cff;background:#22344f}.main{min-width:0;min-height:0;display:flex;flex-direction:column}.top{padding:12px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.top .brand{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top .mode{font-size:12px;color:#92b6ff;background:#1e3050;padding:3px 8px;border-radius:8px}.spacer{flex:1}.mobile{display:none}.content{flex:1;min-height:0;overflow:auto;padding:24px 16px;scrollbar-width:thin}.messages{max-width:860px;margin:auto;display:flex;flex-direction:column;gap:18px}.welcome{max-width:500px;text-align:center;margin:12vh auto 0;color:var(--mut)}.welcome .logo{width:72px;height:72px}.welcome h1{color:var(--text);font-size:34px;line-height:1.2}.msg{max-width:94%;border-radius:16px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}.user{align-self:flex-end;background:#233a60}.assistant{align-self:stretch;background:var(--panel);border:1px solid var(--line)}.meta{font-size:12px;color:var(--mut);margin-bottom:7px;white-space:normal}.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;white-space:normal}.actions button{font-size:13px;padding:5px 9px}button.selected{color:#9ebeff;border-color:var(--blue)}.footer{padding:10px 16px max(12px,env(safe-area-inset-bottom));background:var(--bg)}.composer{max-width:860px;margin:auto;border:1px solid var(--line);border-radius:20px;padding:12px;background:var(--panel)}textarea{width:100%;min-height:52px;max-height:180px;resize:none;border:0;outline:none;background:transparent;padding:8px}textarea:focus-visible{outline:none}.tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.tools select{max-width:100%;flex:1;min-width:120px}.tools button{white-space:nowrap}.modelwrap{display:flex;gap:8px;flex:1;min-width:0;flex-wrap:wrap}select,input{border:1px solid var(--line);border-radius:10px;background:#111823;padding:9px;min-width:0}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{display:flex;gap:6px;align-items:center;font-size:13px;padding:5px 8px;background:#26344b;border-radius:10px;max-width:100%;overflow-wrap:anywhere}.chip button{padding:1px 7px}.hint{font-size:12px;text-align:center;color:var(--mut);margin-top:8px}.overlay{position:fixed;inset:0;background:#0009;z-index:3;display:none}.overlay.on{display:block}dialog{width:min(94vw,560px);max-height:90dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:20px}dialog::backdrop{background:#0009}dialog h2{margin-top:0}dialog label{display:block;margin:12px 0}dialog input:not([type=checkbox]),dialog select{display:block;width:100%;margin-top:5px}dialog p{color:var(--mut);font-size:14px}.dialogbuttons{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eaf1ff;color:#12213f;padding:10px 16px;border-radius:12px;max-width:90vw;z-index:10}.toast:empty{display:none}.error{color:#ffb2b2}.projectrow{display:flex;gap:8px;margin-bottom:8px}.projectrow button:first-child{flex:1;text-align:left}.muted{color:var(--mut)}.empty{padding:10px;color:var(--mut);font-size:13px}.attachmenu{display:flex;flex-wrap:wrap;gap:8px}.attachmenu button{flex:1}.status{font-size:13px;color:var(--mut);min-height:20px;overflow-wrap:anywhere}@media(max-width:720px){.app{grid-template-columns:1fr}.side{position:fixed;top:0;bottom:0;left:0;width:min(300px,86vw);z-index:4;transform:translateX(-105%);transition:transform .2s}.side.open{transform:none}.mobile{display:inline-block}.top{padding:10px}.top .brand{font-size:17px}.top .logo{width:24px;height:24px}.content{padding:16px 10px}.footer{padding-left:8px;padding-right:8px}.composer{padding:8px}.tools{gap:5px}.tools button{padding:8px}.welcome{margin-top:10vh}.msg{max-width:100%}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><link rel="stylesheet" href="/static/vendor/katex.css"><link rel="stylesheet" href="/static/vendor/highlight.css"><link rel="stylesheet" href="/static/integration.css"></head><body>
-<div class="app"><aside class="side" id="side"><div class="brand"><svg class="logo" viewBox="0 0 40 40"><g fill="none" stroke="#4486ff" stroke-width="5" stroke-linecap="round"><path d="M20 3v10M20 27v10M3 20h10M27 20h10M8 8l7 7M25 25l7 7M8 32l7-7M25 15l7-7"/></g><circle cx="20" cy="20" r="5" fill="#4486ff"/></svg>OpenClaude</div><button id="new" class="primary">＋ Новый чат</button><button id="projects">Проекты</button><div id="projectLabel" class="muted"></div><div class="label">Переписки</div><div id="history" class="history"></div><button id="all">Все чаты</button><button id="settings">Настройки API</button></aside><div class="overlay" id="overlay"></div>
-<main class="main"><header class="top"><button class="mobile" id="menu" aria-label="Открыть меню">☰</button><span class="brand" id="title">Новый чат</span><span id="mode" class="mode">API</span><span class="spacer"></span><button id="config" aria-label="Настройки API">⚙</button></header><div class="content" id="content"><div class="messages" id="messages"></div></div><footer class="footer"><div class="composer"><div id="chips" class="chips"></div><textarea id="input" placeholder="Напишите сообщение…" aria-label="Сообщение"></textarea><div class="tools"><button id="attach" aria-label="Добавить вложение">＋</button><div class="modelwrap"><select id="model" aria-label="Модель"></select><select id="effort" aria-label="Уровень усилий"><option value="low">Низкий</option><option value="medium" selected>Средний</option><option value="high">Высокий</option></select></div><button id="mic" aria-label="Диктовка">🎙</button><button id="voice" aria-label="Голосовой режим">Голос</button><button id="send" class="primary" aria-label="Отправить">↑</button><button id="stop" hidden>■ Стоп</button></div><div class="status" id="status" role="status"></div></div><div class="hint" id="hint"></div></footer></main></div>
-<dialog id="settingsDialog"><h2>Подключение модели</h2><p id="connection"></p><p id="profile"></p><div class="dialogbuttons"><button id="clearHistory">Удалить историю</button><button id="fullscreen">Полный экран</button><button id="saveConfig" class="primary">Закрыть</button></div></dialog>
-<dialog id="attachDialog"><h2>Добавить вложение</h2><div class="attachmenu"><button data-file="camera">Камера</button><button data-file="image">Фото</button><button data-file="text">Текстовый файл</button></div><p>До 3 файлов, не более 2 МБ каждый. Поддерживаются изображения PNG/JPEG/WebP/GIF и текстовые файлы. Изображения требуют мультимодальной модели.</p><button id="closeAttach">Закрыть</button></dialog><input id="file" type="file" hidden multiple><input id="camera" type="file" hidden accept="image/*" capture="environment">
-<dialog id="projectDialog"><h2>Проекты</h2><div id="projectList"></div><label>Название нового проекта<input id="projectName" maxlength="100"></label><div class="dialogbuttons"><button id="closeProject">Закрыть</button><button id="createProject" class="primary">Создать</button></div></dialog>
-<div class="toast" id="toast" role="status"></div><script defer src="/static/vendor/telegram.js"></script><script defer src="/static/vendor/marked.js"></script><script defer src="/static/vendor/purify.js"></script><script defer src="/static/vendor/highlight.js"></script><script defer src="/static/vendor/katex.js"></script><script defer src="/static/vendor/math.js"></script><script defer src="/static/app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenClaude</title>
+<style>
+:root{--bg:#151515;--side:#101010;--pill:#262626;--comp:#1f1f1e;--line:#3b3b39;--txt:#f2f0eb;--mut:#8f8d88;--acc:#d97757;--kb:#1c1d1f;--key:#3a3b3e;--sheet:#181818;--row:#1f1f1f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{display:block}
+.phone{position:relative;width:min(100vw,412px);height:min(100dvh,892px);background:var(--bg);overflow:hidden;display:flex;flex-direction:column;border-radius:0}
+@media (pointer:fine) and (min-width:500px){.phone{border-radius:34px;box-shadow:0 0 0 1px #2a2a2a}}
+.status{display:none;height:28px;flex:none;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;position:relative;z-index:6;background:var(--bg)}
+@media (pointer:fine) and (min-width:500px){.status{display:flex}}
+.status i{font-style:normal;font-size:11px;color:#cfcdc8}
+.app{position:relative;flex:1;min-height:0;padding-top:env(safe-area-inset-top,0px)}
+.side{position:absolute;inset:0;background:var(--side);padding:34px 0 0;display:flex;flex-direction:column}
+.side h1{font:500 38px/1 Georgia,"Times New Roman",serif;margin:0 0 30px 24px;letter-spacing:-.5px}
+.nav{display:flex;align-items:center;gap:18px;padding:0 24px;height:62px;font-size:20px;color:#d9d7d2;width:90%}
+.hr{height:1px;background:#262626;margin:14px 16px 14px 16px;width:calc(90% - 16px)}
+.side h2{font-weight:400;font-size:17px;color:var(--mut);margin:0 0 6px 24px}
+.rec{display:flex;align-items:center;gap:16px;padding:0 24px;height:48px;font-size:19px;width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avatar{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:50px;height:50px;border-radius:50%;background:#df7b5a;display:grid;place-items:center;font-size:18px;color:#2b1a14}
+.newchat{position:absolute;right:calc(8% + 12px);bottom:calc(12px + env(safe-area-inset-bottom,0px));height:50px;padding:0 22px;border-radius:25px;background:#faf9f6;color:#141414;font-size:19px;display:flex;align-items:center;gap:8px}
+.main{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.3,.8,.3,1);padding-top:env(safe-area-inset-top,0px)}
+.app.side-open .main{transform:translateX(92%);border-radius:18px 0 0 18px}
+.app.side-open .main>*{pointer-events:none}
+.app.side-open .main::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:auto}
+header{flex:none;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+header button{width:44px;height:44px;display:grid;place-items:center}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding-bottom:40px}
+.stage h2{font:500 35px/1.2 Georgia,"Times New Roman",serif;margin:20px 0 30px;letter-spacing:-.3px}
+.plan{height:46px;padding:0 22px;border-radius:23px;background:var(--pill);display:flex;align-items:center;gap:6px;font-size:19px;color:var(--mut)}
+.plan b{font-weight:500;color:var(--txt)}
+.main.chat .stage{display:none}
+.msgs{display:none;flex:1;min-height:0;overflow:auto;padding:8px 16px;flex-direction:column;gap:12px}
+.main.chat .msgs{display:flex}
+.bub{align-self:flex-end;max-width:84%;background:#2a2a28;padding:11px 15px;border-radius:18px;font-size:19px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.composer{flex:none;margin:0 14px calc(18px + env(safe-area-inset-bottom,0px));background:var(--comp);border:1px solid var(--line);border-radius:30px;padding:8px;display:flex;align-items:center;gap:8px;position:relative}
+.circ{width:48px;height:48px;border-radius:50%;background:#2e2e2c;display:grid;place-items:center;flex:none}
+.act{background:#fbfaf7;color:#151515}
+.act.send{background:#d1603d;color:#fff}
+.ans{font:23px/1.42 Georgia,"Times New Roman",serif;color:#ece9e3;padding:6px 11px 0;word-break:break-word}
+.think{display:flex;align-items:center;gap:12px;font:18px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--mut);margin:0 0 18px -2px}
+.ans p{margin:0 0 10px}
+.ans p:not(.on),.ans li:not(.on){display:none}
+.ans ul{margin:0 0 10px;padding-left:26px;list-style:disc}
+.ans li{margin:0 0 7px}
+.ans .w{display:none}
+.ans .w.on{display:inline}
+.acts{display:none;margin:2px 0 6px -12px;color:var(--mut)}
+.acts.on{display:flex}
+.acts button{width:48px;height:40px;display:grid;place-items:center}
+.flip svg{transform:scaleY(-1)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#d97757;animation:pl 1s infinite ease-in-out}
+@keyframes pl{50%{opacity:.3;transform:scale(.7)}}
+.ph{flex:1;font-size:21px;color:var(--mut);padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text;min-height:48px;display:flex;align-items:center}
+#ta{display:none;width:100%;resize:none;border:0;outline:0;background:none;color:var(--txt);font:inherit;font-size:21px;line-height:1.35;padding:10px 12px 4px;max-height:130px;caret-color:var(--txt)}
+#ta::placeholder{color:var(--mut)}
+.row2{display:none;align-items:center;gap:8px;width:100%}
+.model{height:46px;padding:0 22px;border-radius:23px;background:#2e2e2c;font-size:20px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.composer.open{flex-direction:column;align-items:stretch;border-radius:30px;padding:8px 8px 8px;gap:2px}
+.composer.open #ta{display:block}
+.composer.open .row2{display:flex}
+.composer.open .ph,.composer.open .c1,.composer.open .c2{display:none}
+.sp{flex:1}
+.kb{display:none;flex:none;background:var(--kb);padding:6px 3px calc(8px + env(safe-area-inset-bottom,0px));user-select:none}
+.kb.on{display:block}
+.tb{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 18px 0 22px;color:#d6d6d6}
+.tb .m{width:46px;height:46px;border-radius:50%;background:#34353a;display:grid;place-items:center}
+.kr{display:flex;gap:5px;margin-bottom:7px;padding:0 3px}
+.k{flex:1;height:50px;border-radius:9px;background:var(--key);display:grid;place-items:center;font-size:23px;position:relative;color:#ececec}
+.k sup{position:absolute;top:3px;right:6px;font-size:11px;color:#c9c9c9}
+.k.w{flex:1.45;background:#2b2c30}
+.k.sp2{flex:5.3;font-size:15px;color:#d6d6d6}
+.k.go{flex:1.9;background:#a9c7ff;color:#0b2a66;border-radius:26px}
+.k.fn{background:#2b2c30;border-radius:26px;flex:1.5;font-size:17px}
+.dn{height:34px;padding:2px 0 0 38px;color:#d6d6d6}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.62);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:21;background:var(--sheet);border-radius:42px 42px 0 0;padding:27px 16px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .3s cubic-bezier(.3,.8,.3,1)}
+.sheet.on{transform:none}
+.sh{position:relative;display:flex;align-items:center;height:44px;margin:0 0 28px 12px}
+.sh button{position:relative;z-index:1;width:44px;height:44px;display:grid;place-items:center}
+#sx svg{stroke-width:1.2}
+.sh span{position:absolute;left:0;right:12px;text-align:center;font-size:23px;pointer-events:none}
+.opts{display:flex;flex-direction:column;gap:3px;margin-bottom:17px}
+#v2{display:none}
+.sheet.tall{height:91%;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.sheet.tall #v1{display:none}
+.sheet.tall #v2{display:flex;flex-direction:column;height:100%}
+.list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:0;scrollbar-width:none}
+.list::-webkit-scrollbar{display:none}
+.o2{min-height:79px;display:flex;flex-direction:column;justify-content:center;flex:none}
+.o2 .d{max-width:90%}
+.gh{font-size:17px;color:var(--mut);margin:20px 16px 9px}
+.list>.gh:first-child{margin-top:2px}
+.grp{display:flex;flex-direction:column;gap:3px}
+.model{min-width:0}
+#mname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag.g{background:#2b2b2b;color:#cfcdc8}
+.chips{display:none;flex-wrap:wrap;gap:6px;padding:6px 8px 0}
+.composer.open .chips.has{display:flex}
+.chip{background:#2e2e2c;border-radius:14px;padding:5px 6px 5px 11px;font:15px/18px system-ui,sans-serif;display:flex;gap:6px;align-items:center;max-width:100%}
+.chip b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+.chip i{font-style:normal;color:var(--mut);padding:0 4px;cursor:pointer}
+.circ.on{background:#d1603d;color:#fff}
+#toast{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:#f2f0eb;color:#141414;font:16px/1.3 system-ui,sans-serif;padding:10px 18px;border-radius:20px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:86%;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#voice{position:absolute;inset:0;z-index:30;background:#0e0e0e;display:none;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+#voice.on{display:flex}
+.orb{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0a285,#d1603d 60%,#8c3a22);animation:pl 1.6s infinite ease-in-out}
+#voice p{font:24px Georgia,serif;margin:0}
+.vb{position:absolute;bottom:calc(36px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:40px}
+.pg{position:absolute;inset:0;z-index:25;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.pg.on{display:flex}
+.pgh{position:relative;height:62px;flex:none;display:flex;align-items:center;padding:0 8px}
+.pgh span{position:absolute;left:0;right:0;text-align:center;font-size:22px;pointer-events:none}
+.pgh button{width:44px;height:44px;display:grid;place-items:center;position:relative;z-index:1}
+.pgl{flex:1;overflow:auto;padding:8px 12px}
+.pgl .opt{margin-bottom:3px}
+.empty{color:var(--mut);font-size:18px;text-align:center;margin-top:120px;padding:0 30px;line-height:1.4}
+#px svg{stroke-width:1.2}
+.avatar,.nav,.rec{cursor:pointer}
+.rec{border-radius:16px;width:calc(90% - 4px);margin-left:12px;padding-left:12px}
+.rec.cur{background:#444443}
+.think{text-align:left;cursor:pointer}
+.tdet{display:none;font:16px/1.4 system-ui,sans-serif;color:var(--mut);margin:-6px 0 14px 36px}
+.tdet.on{display:block}
+.think.open svg:last-child{transform:rotate(90deg)}
+.acts button.on svg{fill:currentColor}
+.acts button.on{color:var(--txt)}
+.k.on{background:#a9c7ff;color:#0b2a66}
+.opt{background:var(--row);padding:13px 16px;min-height:79px;text-align:left;position:relative;width:100%;border-radius:6px}
+.opt:first-child{border-radius:24px 24px 6px 6px}
+.opt:last-child{border-radius:6px 6px 24px 24px}
+.opt .n{font-size:21.5px;line-height:26px;display:flex;align-items:center;gap:9px}
+.opt .d{font-size:17px;line-height:20px;color:var(--mut);margin-top:6px}
+.tag{font-size:15px;line-height:18px;color:#7fa8e8;background:#223044;padding:5px 10px;border-radius:14px}
+.opt .ck{position:absolute;right:22px;top:50%;transform:translateY(-50%)}
+.opt.lock:active{animation:sh .25s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.note{font-size:16.7px;line-height:24px;margin:12px 16px 14px;color:#ddd}
+.note a{color:#6ea4f0;text-decoration:underline}
+.lrow{background:var(--row);border-radius:22px;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 16px;margin-bottom:17px;font-size:22px;width:100%;white-space:nowrap}
+.lrow:last-child{margin-bottom:0}
+.lrow em{font-style:normal;font-size:21px;color:var(--mut);display:flex;align-items:center;gap:10px}
+.lrow em u{text-decoration:none;font-size:15px;line-height:18px;background:#2a2a2a;color:#d6d6d6;padding:5px 10px;border-radius:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.ans pre,.ans table{max-width:100%;overflow:auto}.ans table{display:block;border-collapse:collapse}.ans :is(td,th){border:1px solid var(--line);padding:4px 8px}.ans a{color:inherit}.bub{text-align:left}.pg .empty{white-space:normal}
+</style>
+<link rel="stylesheet" href="/static/vendor/katex.css"><link rel="stylesheet" href="/static/vendor/highlight.css"></head>
+<body>
+<div class="phone" id="phone">
+  <div class="status"><span id="clk">14:27</span><i>69%  4G+  ▂▄▆█</i></div>
+  <div class="app" id="app">
+    <aside class="side" id="side">
+      <h1>OpenClaude</h1>
+      <div class="nav"><span data-i="chats"></span>Чаты</div>
+      <div class="nav"><span data-i="proj"></span>Проекты</div>
+      <div class="hr"></div>
+      <h2>Недавние</h2><div id="recent"></div>
+      <button class="newchat" id="newchat"><span data-i="plus" data-s="22"></span>Новый чат</button>
+    </aside>
+    <div class="main" id="main">
+      <header>
+        <button id="menu" aria-label="Меню"><span data-i="menu"></span></button>
+      </header>
+      <div class="stage" id="stage">
+        <svg id="burst" width="60" height="60" viewBox="-60 -60 120 120"></svg>
+        <h2>Помозгуем</h2>
+
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="composer" id="comp">
+        <button class="circ c1 plus" aria-label="Добавить"><span data-i="plus"></span></button>
+        <div class="ph" id="ph">Зажмите и говорите</div>
+        <div class="chips" id="chips"></div><textarea id="ta" rows="1" placeholder="Напишите сообщение"></textarea>
+        <div class="row2">
+          <button class="circ plus" aria-label="Добавить"><span data-i="plus"></span></button>
+          <button class="model" id="mp"><span id="mname">Модели загружаются</span><span id="meff" style="color:#bdbbb6">Средний</span></button>
+          <div class="sp"></div>
+          <button class="circ mic" aria-label="Диктовка"><span data-i="mic"></span></button>
+          <button class="circ act" id="act2" aria-label="Голос"></button>
+        </div>
+        <button class="circ c2 mic" aria-label="Диктовка"><span data-i="mic"></span></button>
+        <button class="circ act c2" id="act1" aria-label="Голос"></button>
+      </div>
+      <div class="kb" id="kb"></div>
+    </div>
+  </div>
+  <div class="scrim" id="scrim"></div>
+<div class="sheet" id="plus"><div class="sh"><button id="px" aria-label="Закрыть"><span data-i="x" data-s="38"></span></button><span>Добавить</span></div><div class="opts" style="margin-bottom:0"><button class="opt o2" data-a="cam"><div class="n">Камера</div></button><button class="opt o2" data-a="img"><div class="n">Фотографии</div></button><button class="opt o2" data-a="file"><div class="n">Файлы</div></button></div></div>
+<div id="voice"><div class="orb"></div><p id="vt">Слушаю…</p><div class="vb"><button class="circ" id="vm" aria-label="Микрофон"><span data-i="mic"></span></button><button class="circ act" id="vx" aria-label="Завершить"><span data-i="x"></span></button></div></div>
+<div class="pg" id="pg"><div class="pgh"><button id="pgb" aria-label="Назад"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><span id="pgt"></span></div><div class="pgl" id="pgl"></div></div>
+<div id="toast"></div>
+<input type="file" id="fi" multiple hidden><input type="file" id="fc" accept="image/*" capture="environment" hidden>
+  <div class="sheet" id="sheet"><div id="v1">
+    <div class="sh"><button id="sx" aria-label="Закрыть"><span data-i="x" data-s="38"></span></button><span>Выбор модели</span></div>
+    <div class="opts" id="opts"></div>
+
+    <button class="lrow" id="eff"><span>Уровень усилий</span><em><u id="rec">Рекомендуется</u><span id="effv" style="font-size:21px">Средний</span><span data-i="chev"></span></em></button>
+    <button class="lrow" id="more"><span>Другие модели</span><em><span data-i="chev"></span></em></button></div>
+<div id="v2"><div class="sh"><button id="bk" aria-label="Назад"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><span>Другие модели</span></div><div class="list" id="opts2"></div></div>
+  </div>
+</div>
+<script defer src="/static/vendor/telegram.js"></script><script defer src="/static/vendor/marked.js"></script><script defer src="/static/vendor/purify.js"></script><script defer src="/static/vendor/highlight.js"></script><script defer src="/static/vendor/katex.js"></script><script defer src="/static/vendor/math.js"></script><script defer src="/static/site.js"></script>
+</body>
+</html>
