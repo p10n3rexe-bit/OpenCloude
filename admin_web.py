@@ -174,6 +174,34 @@ def save_route(con, cfg):
     con.execute(f"INSERT INTO route({','.join(fields)}) VALUES({placeholders}) ON CONFLICT(provider,api_id) DO UPDATE SET {updates}",tuple(fields.values()))
     con.execute("DELETE FROM route_access WHERE route IN (SELECT id FROM route WHERE provider=? AND api_id=?)",(pid,api_id))
 
+def store_key(con, obj):
+    pid = slug(obj["provider"])
+    p = con.execute("SELECT base FROM provider WHERE id=?",(pid,)).fetchone()
+    if not p or not p[0] or obj.get("confirmed_base")!=p[0] or not CIPHER:
+        raise ValueError()
+    key = string(obj["key"],4096,8)
+    if not key.isascii() or any(c.isspace() or ord(c)==127 for c in key):
+        raise ValueError()
+    headers = obj.get("headers",{})
+    if not isinstance(headers,dict) or len(headers)>8:
+        raise ValueError()
+    for header,value in headers.items():
+        if not re.fullmatch(r"[xX]-[a-zA-Z0-9-]{1,45}",header) or header.lower().startswith(
+            ("x-forwarded-","x-original-","x-rewrite-","x-host","x-real-ip","x-http-method")
+        ) or not string(value,1024,1).isascii() or "\x7f" in value:
+            raise ValueError()
+    encrypted = CIPHER.encrypt(json.dumps({"key":key,"headers":headers}).encode())
+    if obj.get("id") is not None:
+        check = integer(obj["id"],1,2**53-1)
+        if not con.execute("""UPDATE credential SET secret=?,suffix=?,state='new',catalog='[]',checked=NULL,cooldown=0
+                              WHERE id=? AND provider=?""",(encrypted,key[-4:],check,pid)).rowcount:
+            raise ValueError()
+        con.execute("DELETE FROM route_access WHERE credential=?",(check,))
+    else:
+        check = con.execute("INSERT INTO credential(provider,secret,suffix) VALUES(?,?,?)",
+                            (pid,encrypted,key[-4:])).lastrowid
+    return check
+
 @router.post("/api/admin/change")
 async def change(request: Request, uid: int = Depends(admin)):
     obj = await data(request)
@@ -187,31 +215,7 @@ async def change(request: Request, uid: int = Depends(admin)):
             elif op == "route":
                 save_route(con,cfg)
             elif op == "key":
-                pid = slug(obj["provider"])
-                p = con.execute("SELECT base FROM provider WHERE id=?",(pid,)).fetchone()
-                if not p or not p[0] or obj.get("confirmed_base")!=p[0] or not CIPHER:
-                    raise ValueError()
-                key = string(obj["key"],4096,8)
-                if not key.isascii() or any(c.isspace() or ord(c)==127 for c in key):
-                    raise ValueError()
-                headers = obj.get("headers",{})
-                if not isinstance(headers,dict) or len(headers)>8:
-                    raise ValueError()
-                for header,value in headers.items():
-                    if not re.fullmatch(r"[xX]-[a-zA-Z0-9-]{1,45}",header) or header.lower().startswith(
-                        ("x-forwarded-","x-original-","x-rewrite-","x-host","x-real-ip","x-http-method")
-                    ) or not string(value,1024,1).isascii() or "\x7f" in value:
-                        raise ValueError()
-                encrypted = CIPHER.encrypt(json.dumps({"key":key,"headers":headers}).encode())
-                if obj.get("id") is not None:
-                    check = integer(obj["id"],1,2**53-1)
-                    if not con.execute("""UPDATE credential SET secret=?,suffix=?,state='new',catalog='[]',checked=NULL,cooldown=0
-                                          WHERE id=? AND provider=?""",(encrypted,key[-4:],check,pid)).rowcount:
-                        raise ValueError()
-                    con.execute("DELETE FROM route_access WHERE credential=?",(check,))
-                else:
-                    check = con.execute("INSERT INTO credential(provider,secret,suffix) VALUES(?,?,?)",
-                                        (pid,encrypted,key[-4:])).lastrowid
+                check = store_key(con, obj)
             elif op in {"delete_key","check_key","confirm_manual"}:
                 key_id = integer(obj["id"],1,2**53-1)
                 if op == "delete_key":

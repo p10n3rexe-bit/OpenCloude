@@ -146,6 +146,8 @@ def restore_settings():
         src.close()
 
 def setup(dp):
+    from bot_keys import setup_keys
+    setup_keys(dp, private, keyboard, cb)
     pending = {}
     action_lock = asyncio.Lock()
 
@@ -203,7 +205,9 @@ def setup(dp):
                         f"Запросов: {total}, токены: {i if i is not None else '—'} / {o if o is not None else '—'}\n"
                         f"Тарифы маршрутов: {tiers or '—'}\nОстаток квоты: данных нет",
                         send_panel(uid,pid,"Добавить API-ключ / настроить"))
-        elif cmd in {"keys","models","limits","settings"}:
+        elif cmd=="keys":
+            await reply("Добавить ключ в Telegram — /apikey. Для проверки, замены и удаления откройте управление ключами.",send_panel(uid))
+        elif cmd in {"models","limits","settings"}:
             await reply("Управление настройками",send_panel(uid))
         elif cmd in {"users","stats","cost","errors","health"}:
             with db() as con:
